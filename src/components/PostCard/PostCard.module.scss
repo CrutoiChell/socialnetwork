@@ -1,0 +1,196 @@
+.postCard {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.userInfo {
+  .username {
+    font-weight: 600;
+    color: #fff;
+  }
+}
+
+.postContent {
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.repostBadge {
+  padding: 0.5rem;
+  background: rgba(96, 165, 250, 0.1);
+  border-left: 2px solid rgba(96, 165, 250, 0.5);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.parentBox {
+  padding: 0.5rem;
+  background: rgba(96, 165, 250, 0.05);
+  border-left: 2px solid rgba(96, 165, 250, 0.3);
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.mediaSlot {
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.parentMediaSlot {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.singleWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #050810;
+  isolation: isolate;
+}
+
+.singleBackdrop {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(28px) saturate(1.2);
+  opacity: 0.55;
+  transform: scale(1.18);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.backdropVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.2);
+  opacity: 0.55;
+  transform: scale(1.18);
+}
+
+.singleMain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.mediaCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+  transition: transform 0.25s ease;
+}
+
+.mediaContain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+}
+
+.mediaGrid {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #050810;
+}
+
+.grid2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.grid3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+
+  & > .gridCell:first-child {
+    grid-row: span 2;
+  }
+}
+
+.grid4 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.gridCell {
+  position: relative;
+  overflow: hidden;
+  background: #0a0e1a;
+  min-width: 0;
+  min-height: 0;
+
+  &:hover .mediaCover {
+    transform: scale(1.03);
+  }
+}
+
+.actions {
+  .actionBtn {
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &.liked {
+      color: #ff2a5f;
+
+      &:hover {
+        background: rgba(255, 42, 95, 0.1);
+      }
+    }
+
+    &.bookmarked {
+      color: #ffd43b;
+
+      &:hover {
+        background: rgba(255, 212, 59, 0.1);
+      }
+    }
+  }
+
+  .likedText {
+    color: #ff2a5f;
+  }
+}
+
+@media (max-width: 600px) {
+  .singleWrap,
+  .mediaGrid {
+    aspect-ratio: 4 / 3;
+    max-height: 380px;
+  }
+}

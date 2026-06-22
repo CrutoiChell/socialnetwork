@@ -1,0 +1,35 @@
+.page {
+  min-height: 100vh;
+  padding-top: 1rem;
+}
+
+.header {
+  background: linear-gradient(135deg, rgba(255, 90, 90, 0.12), rgba(220, 60, 60, 0.06));
+  border: 1px solid rgba(255, 130, 130, 0.3);
+  backdrop-filter: blur(20px);
+  color: #fff;
+}
+
+.title {
+  letter-spacing: 0.04em;
+}
+
+.card {
+  background: linear-gradient(165deg, rgba(151, 203, 255, 0.08), rgba(131, 183, 235, 0.04));
+  border: 1px solid rgba(195, 225, 255, 0.18);
+  backdrop-filter: blur(20px);
+}
+
+.roleRow {
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+// Мобильная адаптация: строки списка пользователей переносятся, а не вылезают за экран.
+@media (max-width: 768px) {
+  .roleRow {
+    flex-wrap: wrap !important;
+    row-gap: 8px;
+  }
+}

@@ -1,0 +1,591 @@
+/* ==========================================================================
+   Авторизация — Liquid Glass + космос
+   Дизайн меняется только в стилях; разметка и логика в page.tsx не трогаются.
+   Имена классов соответствуют тем, что уже использует JSX:
+     .page .card .registerMode .formPanel .signIn .signUp .title .subtitle
+     .socials .socialBtn .divider .form .input .forgotBtn .btn
+     .overlay .overlayInner .overlayPanel .overlayLeft .overlayRight
+     .overlayTitle .overlayText .ghostBtn .errorNotification
+   ========================================================================== */
+
+$liquid-glass: rgba(255, 255, 255, 0.03);
+$border-soft: rgba(255, 255, 255, 0.07);
+$border-strong: rgba(255, 255, 255, 0.15);
+$neon-cyan: #00f0ff;
+$neon-purple: #9d4edd;
+$neon-blue: #2563eb;
+$violet: #7c3aed;
+$text-main: #fff;
+$text-dim: rgba(220, 230, 255, 0.65);
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  // свой фон не задаём — у body уже есть космический градиент на весь вьюпорт;
+  // отдельный фон здесь оказывался меньше main (из-за его padding) и давал
+  // некрасивый шов на стыке двух разных градиентов
+  position: relative;
+  overflow: hidden;
+
+  /* мягкие космические засветки фоном */
+  &::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 70%);
+    top: 10%;
+    left: 15%;
+    border-radius: 50%;
+    filter: blur(50px);
+    pointer-events: none;
+    animation: floatGlow 12s ease-in-out infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(157, 78, 221, 0.14) 0%, transparent 70%);
+    bottom: 10%;
+    right: 10%;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    animation: floatGlow 14s ease-in-out infinite reverse;
+  }
+}
+
+.errorNotification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: rgba(220, 50, 50, 0.92);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 100, 100, 0.45);
+  box-shadow: 0 12px 32px rgba(220, 50, 50, 0.35), 0 0 24px rgba(255, 100, 100, 0.25);
+  z-index: 10000;
+  animation: slideInRight 0.3s ease-out;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 600px;
+  background: $liquid-glass;
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid $border-soft;
+  border-radius: 28px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(59, 130, 246, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+
+  /* тонкая переливающаяся обводка */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 240, 255, 0.25),
+      rgba(124, 58, 237, 0.18),
+      rgba(0, 240, 255, 0.05)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* ==== Формы ==== */
+
+.formPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  padding: 3rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.signIn {
+  z-index: 2;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.signUp {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(15%);
+}
+
+.card.registerMode {
+  .signIn {
+    transform: translateX(15%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .signUp {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+  }
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.4rem;
+  color: $text-main;
+  text-shadow:
+    0 0 20px rgba(0, 240, 255, 0.25),
+    0 0 35px rgba(124, 58, 237, 0.18);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: $text-dim;
+  margin-bottom: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.socialBtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: $text-dim;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  &:hover {
+    transform: scale(1.08) translateY(-2px);
+    color: #fff;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.socialLabel {
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.socialGithub {
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.12);
+  }
+}
+
+.socialYandex {
+  &:hover {
+    background: rgba(255, 60, 32, 0.15);
+    border-color: rgba(255, 60, 32, 0.5);
+    color: #ff5733;
+    box-shadow: 0 6px 18px rgba(255, 60, 32, 0.25);
+  }
+}
+
+.socialGoogle {
+  &:hover {
+    background: rgba(66, 133, 244, 0.15);
+    border-color: rgba(66, 133, 244, 0.5);
+    color: #4285f4;
+    box-shadow: 0 6px 18px rgba(66, 133, 244, 0.25);
+  }
+}
+
+.divider {
+  font-size: 0.75rem;
+  color: $text-dim;
+  margin-bottom: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: $text-main;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+
+  &::placeholder {
+    color: rgba(220, 230, 255, 0.4);
+  }
+
+  &:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.18);
+  }
+}
+
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: $text-dim;
+
+  input[type='checkbox'] {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 0.15rem;
+    accent-color: $neon-cyan;
+    cursor: pointer;
+  }
+
+  a {
+    color: $neon-cyan;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.forgotBtn {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: $text-dim;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  font-family: inherit;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $neon-cyan;
+  }
+}
+
+.btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, $neon-blue 0%, $violet 100%);
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.28);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(124, 58, 237, 0.45), 0 0 25px rgba(0, 240, 255, 0.18);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+/* ==== Двойная скользящая панель (overlay) ==== */
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 100;
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.card.registerMode .overlay {
+  transform: translateX(-100%);
+}
+
+.overlayInner {
+  position: relative;
+  width: 200%;
+  height: 100%;
+  left: -100%;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(8, 10, 24, 0.96) 100%),
+    radial-gradient(circle at 30% 30%, rgba(0, 240, 255, 0.12), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(157, 78, 221, 0.14), transparent 60%);
+  background-blend-mode: normal, screen, screen;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: inset 0 0 80px rgba(0, 240, 255, 0.06);
+}
+
+.card.registerMode .overlayInner {
+  transform: translateX(50%);
+}
+
+.overlayPanel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2.5rem;
+  text-align: center;
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.overlayLeft {
+  transform: translateX(-20%);
+}
+
+.card.registerMode .overlayLeft {
+  transform: translateX(0);
+}
+
+.overlayRight {
+  right: 0;
+  transform: translateX(0);
+}
+
+.card.registerMode .overlayRight {
+  transform: translateX(20%);
+}
+
+.overlayTitle {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+  text-shadow:
+    0 0 25px rgba(255, 255, 255, 0.22),
+    0 0 40px rgba(0, 240, 255, 0.18);
+}
+
+.overlayText {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(220, 230, 250, 0.78);
+  margin-bottom: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.ghostBtn {
+  padding: 0.8rem 3rem;
+  background: transparent;
+  border: 1px solid $border-strong;
+  color: #fff;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #fff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.12), 0 0 25px rgba(0, 240, 255, 0.15);
+    transform: translateY(-2px);
+  }
+}
+
+/* ==== Анимации ==== */
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes floatGlow {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  50%      { transform: translate(20px, -30px) scale(1.05); opacity: 1; }
+}
+
+/* === Mobile — переписано полностью === */
+@media (max-width: 768px) {
+  .page {
+    align-items: stretch;
+    padding: 1rem;
+    min-height: 100vh;
+  }
+
+  .card {
+    height: auto;
+    max-width: 100%;
+    width: 100%;
+    min-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem 6rem;
+    overflow: visible;
+    border-radius: 24px;
+  }
+
+  /* Сбрасываем абсолютное позиционирование панелей */
+  .formPanel {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Прячем неактивную форму */
+  .card:not(.registerMode) .signUp { display: none; }
+  .card.registerMode .signIn { display: none; }
+
+  /* Прячем десктопный overlay */
+  .overlay { display: none; }
+
+  /* Адаптация типографики и кнопок */
+  .title {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .socials {
+    justify-content: center;
+    margin-bottom: 0.85rem;
+  }
+
+  .divider {
+    text-align: center;
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+
+  .form {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .input {
+    font-size: 16px; /* против iOS-зума */
+    padding: 0.85rem 1rem;
+  }
+
+  .btn {
+    padding: 0.95rem;
+    font-size: 0.92rem;
+  }
+
+  /* Мобильный переключатель режимов внизу карточки */
+  .mobileSwitch {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .mobileSwitchText {
+    font-size: 0.85rem;
+    color: rgba(220, 230, 255, 0.65);
+  }
+
+  .mobileSwitchBtn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    &:hover, &:active {
+      background: rgba(0, 240, 255, 0.08);
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+    }
+  }
+}
+
+/* На десктопе мобильный переключатель скрыт */
+.mobileSwitch {
+  display: none;
+}

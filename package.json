@@ -1,0 +1,50 @@
+{
+  "name": "stelar",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@mantine/carousel": "9.0.2",
+    "@mantine/charts": "9.0.2",
+    "@mantine/code-highlight": "9.0.2",
+    "@mantine/core": "9.0.2",
+    "@mantine/dates": "9.0.2",
+    "@mantine/dropzone": "9.0.2",
+    "@mantine/form": "9.0.2",
+    "@mantine/hooks": "9.0.2",
+    "@mantine/modals": "9.0.2",
+    "@mantine/notifications": "9.0.2",
+    "@mantine/nprogress": "9.0.2",
+    "@mantine/spotlight": "9.0.2",
+    "@mantine/tiptap": "9.0.2",
+    "@reduxjs/toolkit": "2.11.2",
+    "axios": "1.15.0",
+    "clsx": "2.1.1",
+    "dayjs": "1.11.20",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "1.8.0",
+    "next": "16.2.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-icons": "5.6.0",
+    "react-redux": "9.2.0",
+    "recharts": "3.8.1",
+    "socket.io-client": "4.8.3",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.2",
+    "sass": "1.99.0",
+    "typescript": "^5"
+  }
+}
