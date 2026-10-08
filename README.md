@@ -1,6 +1,8 @@
-# socialnetworkfrontend — Стелар Frontend
+# socialnetwork — Стелар Frontend
 
 Фронтенд космической социальной сети **Стелар** на Next.js 16 + React 19 + Mantine.
+
+[Backend API](https://github.com/CrutoiChell/socialnetworkbackendd)
 
 Стек:
 - **Next.js 16** + TypeScript + React 19
@@ -13,15 +15,15 @@
 ## Быстрый старт (локально)
 
 ```bash
-git clone https://github.com/CrutoiChell/socialnetworkfrontend.git
-cd socialnetworkfrontend
+git clone https://github.com/CrutoiChell/socialnetwork.git
+cd socialnetwork
 
 # 1. Установить зависимости
 npm install
 
-# 2. Скопировать шаблон env
-cp .env.example .env.local
-# Отредактируй .env.local — укажи URL бэкенда
+# 2. Создай .env.local в корне проекта
+# NEXT_PUBLIC_API_URL=http://localhost:4000
+# NEXT_PUBLIC_WS_URL=http://localhost:4000
 
 # 3. Запустить в dev-режиме
 npm run dev
@@ -51,13 +53,6 @@ docker run -p 3000:3000 stelar-frontend
    - `NEXT_PUBLIC_API_URL` — URL бэкенда
    - `NEXT_PUBLIC_WS_URL` — URL WebSocket (обычно тот же)
 3. Vercel автоматически выполнит `npm run build` и задеплоит.
-
-### Netlify / Cloudflare Pages
-
-Рабочий конфиг для статики:
-- Build command: `npm run build`
-- Output directory: `.next`
-- Environment Variables: те же, что выше
 
 ### Self-hosted (VPS, Docker, Railway, Render, Fly.io)
 
